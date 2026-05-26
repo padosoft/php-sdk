@@ -47,7 +47,7 @@ class ProviderTest extends TestingApi
     /**
      * {@inheritdoc}
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
         $this->sut      = new Provider($this->client, $this->timeout);
@@ -56,7 +56,10 @@ class ProviderTest extends TestingApi
 
         // ensure only 1 provider "test" is in the registry
         $property = new \ReflectionProperty($this->sut, 'providerApis');
-        $property->setAccessible(true);
+        if (PHP_VERSION_ID < 80100)
+        {
+            $property->setAccessible(true);
+        }
         $property->setValue($this->sut, ['test' => $this->provider]);
     }
 
@@ -102,7 +105,7 @@ class ProviderTest extends TestingApi
 
     public function testGetProviderWithnonExistingProvider()
     {
-        $this->setExpectedException('Oneall\Exception\ProviderApiNotFound');
+        $this->expectException('Oneall\Exception\ProviderApiNotFound');
         $this->sut->getProviderApi('non-existing-provider');
     }
 

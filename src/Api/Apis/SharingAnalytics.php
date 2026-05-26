@@ -52,7 +52,7 @@ class SharingAnalytics extends AbstractApi
      *
      * @return \Oneall\Client\Response
      */
-    public function getAll(Pagination $pagination = null, $identityToken = null, $userToken = null)
+    public function getAll($pagination = null, $identityToken = null, $userToken = null)
     {
         $query = [];
 

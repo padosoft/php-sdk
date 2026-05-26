@@ -42,7 +42,7 @@ class IdentityTest extends TestingApi
     /**
      * {@inheritdoc}
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
         $this->sut = new Identity($this->client, $this->timeout);

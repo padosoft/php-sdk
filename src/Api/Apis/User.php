@@ -49,7 +49,7 @@ class User extends AbstractApi
      *
      * @return \Oneall\Client\Response
      */
-    public function getAll(Pagination $pagination = null)
+    public function getAll($pagination = null)
     {
         if (!$pagination)
         {
@@ -146,5 +146,47 @@ class User extends AbstractApi
         }
 
         return $this->getClient()->get($uri);
+    }
+
+    /**
+     * Publish To Social Networks.
+     *
+     * @param string $userToken
+     * @param array  $providers
+     * @param string $text
+     * @param string $videoUrl
+     * @param string $pictureUrl
+     * @param array  $link
+     * @param array  $uploads
+     *
+     * @return \Oneall\Client\Response
+     */
+    public function publish(
+        $userToken,
+        array $providers,
+        $text,
+        $videoUrl = null,
+        $pictureUrl = null,
+        array $link = [],
+        array $uploads = []
+    )
+    {
+        $data = [
+            "request" => [
+                "message" => [
+                    "providers" => $providers,
+                    "parts" => [
+                        "text" => ["body" => $text]
+                    ]
+                ]
+            ]
+        ];
+
+        $data = $this->addInfo($data, 'request/message/parts/video/url', $videoUrl);
+        $data = $this->addInfo($data, 'request/message/parts/picture/url', $pictureUrl);
+        $data = $this->addInfo($data, 'request/message/parts/link', $link);
+        $data = $this->addInfo($data, 'request/message/parts/uploads', $uploads);
+
+        return $this->getClient()->post('/users/' . $userToken . '/publish.json', $data);
     }
 }

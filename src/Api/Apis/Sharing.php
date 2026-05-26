@@ -55,7 +55,7 @@ class Sharing extends AbstractApi
      *
      * @return \Oneall\Client\Response
      */
-    public function getAll(Pagination $pagination = null)
+    public function getAll($pagination = null)
     {
         if (!$pagination)
         {
@@ -75,7 +75,7 @@ class Sharing extends AbstractApi
      *
      * @return \Oneall\Client\Response
      */
-    public function getPageByToken($sharing_page_token, Pagination $pagination = null)
+    public function getPageByToken($sharing_page_token, $pagination = null)
     {
         if (!$pagination)
         {
@@ -111,7 +111,7 @@ class Sharing extends AbstractApi
      *
      * @return \Oneall\Client\Response
      */
-    public function getMessages(Pagination $pagination = null)
+    public function getMessages($pagination = null)
     {
         if (!$pagination)
         {

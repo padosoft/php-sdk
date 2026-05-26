@@ -1,11 +1,16 @@
 {
   "name"        : "oneall/php-sdk",
+  "description" : "PHP SDK for the OneAll API.",
+  "license"     : "GPL-2.0-or-later",
   "require"     : {
     "php": ">=5.4"
   },
   "require-dev" : {
-    "phpunit/phpunit": "@stable",
+    "phpunit/phpunit": "^9.6",
     "phpmd/phpmd"    : "~2.6"
+  },
+  "scripts"     : {
+    "test": "phpunit"
   },
   "autoload"    : {
     "psr-4": {

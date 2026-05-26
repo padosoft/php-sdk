@@ -94,13 +94,23 @@ class Storage extends AbstractApi
      */
     public function updateUser(
         $userToken,
-        array $identity = [],
+        $identity = [],
         $externalId = null,
         $login = null,
         $password = null,
         $mode = self::MODE_UPDATE_REPLACE
     )
     {
+        if (!is_array($identity))
+        {
+            $arguments = func_get_args();
+            $externalId = isset($arguments[1]) ? $arguments[1] : null;
+            $login = isset($arguments[2]) ? $arguments[2] : null;
+            $password = isset($arguments[3]) ? $arguments[3] : null;
+            $identity = (isset($arguments[4]) && is_array($arguments[4])) ? $arguments[4] : [];
+            $mode = isset($arguments[5]) ? $arguments[5] : self::MODE_UPDATE_REPLACE;
+        }
+
         if (empty($externalId) && empty($login) && empty($password) && empty($identity))
         {
             return null;

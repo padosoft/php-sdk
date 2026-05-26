@@ -39,7 +39,7 @@ class YoutubeTest extends TestingApi
      */
     protected $sut;
 
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
         $this->sut = new Youtube($this->client, $this->timeout);

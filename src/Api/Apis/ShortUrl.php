@@ -51,7 +51,7 @@ class ShortUrl extends AbstractApi
      *
      * @return \Oneall\Client\Response
      */
-    public function getAll(\Oneall\Api\Pagination $pagination = null)
+    public function getAll($pagination = null)
     {
         if (!$pagination)
         {

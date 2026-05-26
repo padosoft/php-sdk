@@ -32,7 +32,7 @@ use Oneall\Test\PhpUnitHelperTrait;
  *
  * @package Oneall\Test\Client\Adapter
  */
-class CurlTest extends \PHPUnit_Framework_TestCase
+class CurlTest extends \PHPUnit\Framework\TestCase
 {
     use PhpUnitHelperTrait;
 
@@ -41,7 +41,7 @@ class CurlTest extends \PHPUnit_Framework_TestCase
      */
     protected $sut;
 
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
         $this->sut = new Curl('my-subDomain', 'my-sitePublicKey', 'my-sitePrivateKey', ['options']);

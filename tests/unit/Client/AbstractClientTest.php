@@ -31,12 +31,12 @@ use Oneall\Test\PhpUnitHelperTrait;
  *
  * @package Oneall\Test\Client
  */
-class AbstractClientTest extends \PHPUnit_Framework_TestCase
+class AbstractClientTest extends \PHPUnit\Framework\TestCase
 {
     use PhpUnitHelperTrait;
     
     /**
-     * @var \Oneall\Client\AbstractClient|\PHPUnit_Framework_MockObject_MockObject
+     * @var \Oneall\Client\AbstractClient|\PHPUnit\Framework\MockObject\MockObject
      */
     protected $sut;
 
@@ -50,7 +50,7 @@ class AbstractClientTest extends \PHPUnit_Framework_TestCase
     /**
      *
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 

@@ -32,7 +32,7 @@ use Oneall\OneallApi;
  *
  * @package Oneall\Test
  */
-class OneallApiTest extends \PHPUnit_Framework_TestCase
+class OneallApiTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * @var \Oneall\OneallApi
@@ -40,26 +40,29 @@ class OneallApiTest extends \PHPUnit_Framework_TestCase
     protected $sut;
 
     /**
-     * @var \Oneall\Client\ClientInterface|\PHPUnit_Framework_MockObject_MockObject
+     * @var \Oneall\Client\ClientInterface|\PHPUnit\Framework\MockObject\MockObject
      */
     protected $client;
     /**
-     * @var \Oneall\Client\ProxyConfiguration|\PHPUnit_Framework_MockObject_MockObject
+     * @var \Oneall\Client\ProxyConfiguration|\PHPUnit\Framework\MockObject\MockObject
      */
     protected $proxy;
     /**
-     * @var \Oneall\Api\Registry|\PHPUnit_Framework_MockObject_MockObject
+     * @var \Oneall\Api\Registry|\PHPUnit\Framework\MockObject\MockObject
      */
     protected $registry;
 
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
         new Registry();
         $methods        = ['get', 'add'];
-        $this->client   = $this->getMockForAbstractClass('\Oneall\Client\ClientInterface', [], '', false, false);
-        $this->proxy    = $this->getMockForAbstractClass('\Oneall\Client\ProxyConfiguration', [], '', false, false);
-        $this->registry = $this->getMockForAbstractClass('\Oneall\Api\Registry', [], '', false, false, false, $methods);
+        $this->client   = $this->createMock('\Oneall\Client\ClientInterface');
+        $this->proxy    = $this->createMock('\Oneall\Client\ProxyConfiguration');
+        $this->registry = $this->getMockBuilder('\Oneall\Api\Registry')
+            ->disableOriginalConstructor()
+            ->onlyMethods($methods)
+            ->getMock();
 
         $this->sut = new OneallApi($this->client, $this->proxy, $this->registry);
     }
@@ -143,7 +146,10 @@ class OneallApiTest extends \PHPUnit_Framework_TestCase
     protected function setObjectProperty($object, $property, $value)
     {
         $reflection = new \ReflectionProperty($object, $property);
-        $reflection->setAccessible(true);
+        if (PHP_VERSION_ID < 80100)
+        {
+            $reflection->setAccessible(true);
+        }
         $reflection->setValue($object, $value);
     }
 

@@ -44,6 +44,16 @@ class Youtube extends AbstractApi
     }
 
     /**
+     * @param string $identityToken
+     *
+     * @return \Oneall\Client\Response
+     */
+    public function getVideos($identityToken)
+    {
+        return $this->getClient()->get('/identities/' . $identityToken . '/youtube/videos.json');
+    }
+
+    /**
      * Youtube \ List Videos
      *
      * @param string $identityToken

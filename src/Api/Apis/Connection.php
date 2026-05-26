@@ -50,7 +50,7 @@ class Connection extends AbstractApi
      *
      * @return \Oneall\Client\Response
      */
-    public function getAll(Pagination $pagination = null)
+    public function getAll($pagination = null)
     {
         if (!$pagination)
         {

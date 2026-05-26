@@ -25,6 +25,8 @@
 namespace Oneall\Api\Apis\Provider;
 
 use Oneall\Api\AbstractApi;
+use Oneall\Api\Pagination;
+use Oneall\Exception\BadMethodCallException;
 
 /**
  * Class Facebook
@@ -41,6 +43,77 @@ class Facebook extends AbstractApi
     public function getName()
     {
         return 'facebook';
+    }
+
+    /**
+     * @param string $identityToken
+     * @param Pagination|null $pagination
+     *
+     * @return \Oneall\Client\Response
+     */
+    public function getPosts($identityToken, $pagination = null)
+    {
+        if (!$pagination)
+        {
+            $pagination = new Pagination();
+        }
+
+        return $this->getClient()->get('/identities/' . $identityToken . '/facebook/posts.json?' . $pagination->build());
+    }
+
+    /**
+     * @param Pagination|null $pagination
+     *
+     * @return \Oneall\Client\Response
+     */
+    public function getPages($pagination = null)
+    {
+        if (!$pagination)
+        {
+            $pagination = new Pagination();
+        }
+
+        return $this->getClient()->get('/providers/facebook/pages.json?' . $pagination->build());
+    }
+
+    /**
+     * @param string $pageToken
+     * @param string|null $text
+     * @param array $link
+     * @param string|null $picture
+     *
+     * @return \Oneall\Client\Response
+     */
+    public function publish($pageToken, $text = null, array $link = [], $picture = null)
+    {
+        if (empty($text) && empty($link) && empty($picture))
+        {
+            throw new BadMethodCallException('No data to publish.');
+        }
+
+        $data = [
+            'request' => [
+                'page_message' => [
+                    'parts' => [
+                        'text' => ['body' => $text],
+                        'picture' => [],
+                        'link' => [],
+                    ]
+                ]
+            ]
+        ];
+
+        if (!empty($picture))
+        {
+            $data['request']['page_message']['parts']['picture'] = ['url' => $picture];
+        }
+
+        if (!empty($link))
+        {
+            $data['request']['page_message']['parts']['link'] = $link;
+        }
+
+        return $this->getClient()->post('/providers/facebook/pages/' . $pageToken . '/publish.json', $data);
     }
 
     // ****************

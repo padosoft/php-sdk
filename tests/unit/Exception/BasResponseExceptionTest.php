@@ -31,7 +31,7 @@ use Oneall\Exception\BadResponseException;
  *
  * @package Oneall\Test\Exception
  */
-class BasResponseExceptionTest extends \PHPUnit_Framework_TestCase
+class BasResponseExceptionTest extends \PHPUnit\Framework\TestCase
 {
     public function testConstructorWithoutMessage()
     {

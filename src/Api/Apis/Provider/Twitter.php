@@ -127,7 +127,7 @@ class Twitter extends AbstractApi
      *
      * @return \Oneall\Client\Response
      */
-    public function pushTweet($identityToken, $message, array $picturesIds = [], string $location = null)
+    public function pushTweet($identityToken, $message, array $picturesIds = [], $location = null)
     {
         $data = [
             "request" => [

@@ -31,14 +31,14 @@ use Oneall\Client\ProxyConfiguration;
  *
  * @package Oneall\Test\Client
  */
-class ProxyConfigurationTest extends \PHPUnit_Framework_TestCase
+class ProxyConfigurationTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * @var ProxyConfiguration
      */
     protected $sut;
 
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
         $this->sut = new ProxyConfiguration();

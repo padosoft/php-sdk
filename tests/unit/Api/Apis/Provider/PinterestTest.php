@@ -39,7 +39,7 @@ class PinterestTest extends TestingApi
      */
     protected $sut;
 
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
         $this->sut = new Pinterest($this->client, $this->timeout);
@@ -60,8 +60,8 @@ class PinterestTest extends TestingApi
                                     'push' => [
                                         'pin' => [
                                             'board' => 'my/board',
-                                            'note' => 'my-note',
-                                            'image_url' => 'my-image-uri',
+                                            'description' => 'my-note',
+                                            'picture' => 'my-image-uri',
                                             'link' => 'my-link'
                                         ]
                                     ]
@@ -84,8 +84,8 @@ class PinterestTest extends TestingApi
                                     'push' => [
                                         'pin' => [
                                             'board' => 'my/board',
-                                            'note' => 'my-note',
-                                            'image_url' => 'my-image-uri',
+                                            'description' => 'my-note',
+                                            'picture' => 'my-image-uri',
                                         ]
                                     ]
                                 ]

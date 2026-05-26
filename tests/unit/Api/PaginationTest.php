@@ -5,7 +5,7 @@ namespace Oneall\Test\Api;
 use Oneall\Api\Pagination;
 use Oneall\Test\PhpUnitHelperTrait;
 
-class PaginationTest extends \PHPUnit_Framework_TestCase
+class PaginationTest extends \PHPUnit\Framework\TestCase
 {
     use PhpUnitHelperTrait;
 
@@ -14,7 +14,7 @@ class PaginationTest extends \PHPUnit_Framework_TestCase
      */
     protected $sut;
 
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->sut = new Pagination();
     }

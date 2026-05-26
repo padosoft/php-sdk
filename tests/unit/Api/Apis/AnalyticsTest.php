@@ -37,7 +37,7 @@ class AnalyticsTest extends TestingApi
     /**
      * {@inheritdoc}
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
         $this->sut = new Analytics($this->client, $this->timeout);

@@ -82,7 +82,7 @@ class OneallApi
      * @param \Oneall\Client\ProxyConfiguration|null $proxy
      * @param \Oneall\Api\Registry|null              $registry
      */
-    public function __construct(ClientInterface $client, ProxyConfiguration $proxy = null, Registry $registry = null)
+    public function __construct(ClientInterface $client, $proxy = null, $registry = null)
     {
         $this->client = $client;
         $this->proxy = $proxy;

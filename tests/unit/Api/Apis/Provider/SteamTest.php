@@ -38,7 +38,7 @@ class SteamTest extends TestingApi
      */
     protected $sut;
 
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
         $this->sut = new Steam($this->client, $this->timeout);

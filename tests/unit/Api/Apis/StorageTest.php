@@ -42,7 +42,7 @@ class StorageTest extends TestingApi
     /**
      * {@inheritdoc}
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
         $this->sut = new Storage($this->client, $this->timeout);

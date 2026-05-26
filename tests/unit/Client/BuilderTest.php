@@ -31,7 +31,7 @@ use Oneall\Client\Builder;
  *
  * @package Oneall\Test\Client
  */
-class BuilderTest extends \PHPUnit_Framework_TestCase
+class BuilderTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * @var \Oneall\Client\Builder
@@ -60,7 +60,7 @@ class BuilderTest extends \PHPUnit_Framework_TestCase
      */
     protected $base = 'example.com';
 
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -81,7 +81,7 @@ class BuilderTest extends \PHPUnit_Framework_TestCase
 
     public function testBuildException()
     {
-        $this->setExpectedException('\RuntimeException');
+        $this->expectException('\RuntimeException');
         $this->sut->build('somethingwrong', 'a', 'b', 'c', true, 'd');
     }
 }

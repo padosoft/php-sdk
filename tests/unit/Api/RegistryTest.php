@@ -44,7 +44,7 @@ class RegistryTest extends TestingApi
     protected $sut;
 
     /**
-     * @var \Oneall\Api\AbstractApi|\PHPUnit_Framework_MockObject_MockObject
+     * @var \Oneall\Api\AbstractApi|\PHPUnit\Framework\MockObject\MockObject
      */
     protected $api;
 
@@ -53,7 +53,7 @@ class RegistryTest extends TestingApi
      */
     protected $apiName = 'test-api';
 
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
         $this->sut = new Registry();
@@ -63,7 +63,10 @@ class RegistryTest extends TestingApi
 
         // add our api in the registry
         $reflection = new \ReflectionProperty($this->sut, 'apis');
-        $reflection->setAccessible(true);
+        if (PHP_VERSION_ID < 80100)
+        {
+            $reflection->setAccessible(true);
+        }
         $reflection->setValue($this->sut, [$this->api->getName() => $this->api]);
     }
 
@@ -80,7 +83,7 @@ class RegistryTest extends TestingApi
 
     public function testGetWrongApi()
     {
-        $this->setExpectedException('Oneall\Exception\ApiNotFound');
+        $this->expectException('Oneall\Exception\ApiNotFound');
         $this->sut->get('fake-name');
     }
 
@@ -102,7 +105,7 @@ class RegistryTest extends TestingApi
     /**
      * @param $name
      *
-     * @return \PHPUnit_Framework_MockObject_MockObject|AbstractApi
+     * @return \PHPUnit\Framework\MockObject\MockObject|AbstractApi
      */
     protected function buildApi($name)
     {

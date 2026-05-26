@@ -4,10 +4,10 @@ namespace Oneall\Test\Api;
 
 use Oneall\Api\Pagination;
 
-class TestingApi extends \PHPUnit_Framework_TestCase
+class TestingApi extends \PHPUnit\Framework\TestCase
 {
     /**
-     * @var \Oneall\Client\ClientInterface|\PHPUnit_Framework_MockObject_MockObject
+     * @var \Oneall\Client\ClientInterface|\PHPUnit\Framework\MockObject\MockObject
      */
     protected $client;
 
@@ -35,21 +35,24 @@ class TestingApi extends \PHPUnit_Framework_TestCase
     /**
      * Our testing response
      *
-     * @var \Oneall\Api\Pagination|\PHPUnit_Framework_MockObject_MockObject
+     * @var \Oneall\Api\Pagination|\PHPUnit\Framework\MockObject\MockObject
      */
     protected $pagination;
 
     /**
      * {@inheritdoc}
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
-        $this->client   = $this->getMockForAbstractClass('Oneall\Client\ClientInterface');
+        $this->client   = $this->createMock('Oneall\Client\ClientInterface');
         $this->options  = ['my' => 'option'];
-        $this->response = $this->getMockForAbstractClass('Oneall\Client\Response');
+        $this->response = $this->createMock('Oneall\Client\Response');
 
-        $this->pagination = $this->getMockForAbstractClass('Oneall\Api\Pagination');
+        $this->pagination = $this->getMockBuilder('Oneall\Api\Pagination')
+            ->disableOriginalConstructor()
+            ->onlyMethods(['build'])
+            ->getMock();
         $this->pagination->method('build')->willReturn('?page=10&entries_per_page=10&order_direction=desc');
     }
 

@@ -43,7 +43,10 @@ trait PhpUnitHelperTrait
     public function setProperty($object, $property, $value)
     {
         $property = new \ReflectionProperty($object, $property);
-        $property->setAccessible(true);
+        if (PHP_VERSION_ID < 80100)
+        {
+            $property->setAccessible(true);
+        }
         $property->setValue($object, $value);
 
         return $this;
@@ -60,7 +63,10 @@ trait PhpUnitHelperTrait
     public function getProperty($object, $property)
     {
         $property = new \ReflectionProperty($object, $property);
-        $property->setAccessible(true);
+        if (PHP_VERSION_ID < 80100)
+        {
+            $property->setAccessible(true);
+        }
 
         return $property->getValue($object);
     }
@@ -77,7 +83,10 @@ trait PhpUnitHelperTrait
     public function invoke($object, $method, array $arguments = [])
     {
         $reflected = new \ReflectionMethod($object, $method);
-        $reflected->setAccessible(true);
+        if (PHP_VERSION_ID < 80100)
+        {
+            $reflected->setAccessible(true);
+        }
 
         return $reflected->invokeArgs($object, $arguments);
     }

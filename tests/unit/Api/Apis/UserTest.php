@@ -42,7 +42,7 @@ class UserTest extends TestingApi
     /**
      * {@inheritdoc}
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
         $this->sut = new User($this->client, $this->timeout);

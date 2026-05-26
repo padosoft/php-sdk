@@ -51,7 +51,7 @@ class Identity extends AbstractApi
      *
      * @return \Oneall\Client\Response
      */
-    public function getAll(Pagination $pagination = null)
+    public function getAll($pagination = null)
     {
         if (!$pagination)
         {
@@ -147,7 +147,7 @@ class Identity extends AbstractApi
      *
      * @return \Oneall\Client\Response
      */
-    public function getContacts($identityToken, Pagination $pagination = null, $disable_cache = false)
+    public function getContacts($identityToken, $pagination = null, $disable_cache = false)
     {
         if (!$pagination)
         {

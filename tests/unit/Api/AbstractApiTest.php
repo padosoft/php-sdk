@@ -47,15 +47,15 @@ class AbstractApiTest extends TestingApi
     protected $sut;
 
     /**
-     * @var \Oneall\Client\ClientInterface|\PHPUnit_Framework_MockObject_MockObject
+     * @var \Oneall\Client\ClientInterface|\PHPUnit\Framework\MockObject\MockObject
      */
     protected $client;
 
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
         $this->sut    = new TestingAbstractApi($this->client);
-        $this->client = $this->getMockForAbstractClass('\Oneall\Client\ClientInterface');
+        $this->client = $this->createMock('\Oneall\Client\ClientInterface');
     }
 
     /**
@@ -130,7 +130,7 @@ class TestingAbstractApi extends AbstractApi
         return 'testing-abstract-api';
     }
 
-    public function addInfo(array $array, $path, $value)
+    public function addInfo(array &$array, $path, $value)
     {
         return parent::addInfo($array, $path, $value);
     }

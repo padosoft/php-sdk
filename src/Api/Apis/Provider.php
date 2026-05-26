@@ -31,6 +31,7 @@ use Oneall\Api\Apis\Provider\Pinterest;
 use Oneall\Api\Apis\Provider\Steam;
 use Oneall\Api\Apis\Provider\Twitter;
 use Oneall\Api\Apis\Provider\Youtube;
+use Oneall\Api\Pagination;
 use Oneall\Client\ClientInterface;
 use Oneall\Exception\ProviderApiNotFound;
 
@@ -79,9 +80,14 @@ class Provider extends AbstractApi
      *
      * @return \Oneall\Client\Response
      */
-    public function getAll()
+    public function getAll($pagination = null)
     {
-        return $this->getClient()->get('/providers.json');
+        if (!$pagination)
+        {
+            $pagination = new Pagination();
+        }
+
+        return $this->getClient()->get('/providers.json?' . $pagination->build());
     }
 
     /**

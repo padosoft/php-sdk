@@ -39,7 +39,7 @@ class FacebookTest extends TestingApi
      */
     protected $sut;
 
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
         $this->sut = new Facebook($this->client, $this->timeout);
@@ -149,7 +149,7 @@ class FacebookTest extends TestingApi
 
     public function testPublishWithourAnyDataToPublish()
     {
-        $this->setExpectedException('Oneall\Exception\BadMethodCallException');
+        $this->expectException('Oneall\Exception\BadMethodCallException');
         $this->assertSame($this->response, $this->sut->publish('my-token', $noText = null, $noLink = []));
     }
 }

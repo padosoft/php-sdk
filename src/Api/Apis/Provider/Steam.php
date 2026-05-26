@@ -44,6 +44,16 @@ class Steam extends AbstractApi
     }
 
     /**
+     * @param string $identityToken
+     *
+     * @return \Oneall\Client\Response
+     */
+    public function getGames($identityToken)
+    {
+        return $this->getClient()->get('/identities/' . $identityToken . '/steam/games.json');
+    }
+
+    /**
      * Steam \ List Games
      *
      * @param string $identityToken
